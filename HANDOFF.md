@@ -1,0 +1,41 @@
+# Handoff
+
+**Resume prompt for a new Claude Code chat** (open this folder or a fresh clone first):
+
+> Read CLAUDE.md and HANDOFF.md, then continue from the first item under "Left". Follow the build-loop skill.
+
+
+Updated 2026-12-08 by Samuel's Claude (orchestrator). Phase: slice 0 ready to start. No app code yet.
+
+## Done
+- Spec v2 saved verbatim: `docs/MASTER_SPEC.md` (read-only).
+- `CLAUDE.md`: mission, roles, credit/money rules, decisions table, team and handoff rules.
+- Agents `researcher`, `builder`, `tester` in `.claude/agents/`; skills `build-loop`, `slice-spec`.
+- `.claude/settings.json`: deny/ask rules (force-push, rm -rf, publish, installs, POSTs, .env reads) + test-output hook.
+- `docs/REQUIREMENTS.md` (R1-R60 with status and slice), `docs/DECISIONS.md` (DEC-001 to DEC-009).
+- Open questions answered: 18+, Nigeria, $0/month, positioning line. Offers not yet confirmed.
+- Research reports in `docs/research/`: `wedge-clients.md` (incl. Mom Test script and X1 table),
+  `essence-tools.md`, `payments-nigeria.md`, `stack.md`, `design.md`. All four sprint reports are done.
+- `docs/STACK.md` and `docs/DESIGN.md` **approved** (DEC-010), at $0 with no card on file.
+- Slice 0 spec: `docs/specs/slice-0-foundation.md` (approved for build).
+
+## Left (in order)
+1. Start slice 0 in a **fresh session** ("Build slice 0 from docs/specs/slice-0-foundation.md").
+   First step: read each vendor's Terms for commercial use and log them. Then Samuel creates the
+   accounts, backup repo, age key and Actions secrets (spec "Order of work" step 0). Then the CPU spike.
+2. Decisions that wait for their slice: sending domain (1); free AI judge and the user-CI Action (3);
+   Offers scope (4); entity/CAC, lawyer, DPO, EU/UK users in beta (before the beta gate).
+3. Samuel's Demand Track (week 1): 10 Mom Test interviews (script in docs/research/wedge-clients.md),
+   waitlist page, 15-25 builders, 5 real briefs before slice 4.
+
+## Watch out
+- **The repo is public.** Never commit `.env`, keys or client data. Setup and research were pushed on 2026-12-08.
+- Wedge prices are sellers' asking prices from single listings; no buyer evidence of repeat work yet.
+  Reddit, Indie Hackers and Upwork blocked the researcher: community rules are unread, so read each sidebar before posting.
+- Unverified items are marked `[verify]` in the reports (NDPC fees and tiers, CAC fees, ClamAV options, c2pa npm name, CORS for non-Anthropic BYOK).
+- The RLS SQL in `essence-tools.md` is untested: test it before shipping.
+- Samuel's machine has plugins others won't: Install Checkpoint pauses any command containing `npx`
+  (approve or review it); a construction-gate hook blocks Claude from editing `.claude/settings.json` and `.claude/hooks/`.
+- Slice 0 must start with the Workers 10 ms CPU spike (STACK.md); fall back to Netlify if it fails.
+- Read the commercial-use clauses in each vendor's Terms before any sign-up.
+- Samuel is on Claude Pro: keep research budgets and run one slice per session.

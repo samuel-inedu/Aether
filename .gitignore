@@ -1,0 +1,30 @@
+# Secrets: never commit. Keep .env.example.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies and builds
+node_modules/
+.next/
+out/
+dist/
+build/
+.turbo/
+.vercel/
+.open-next/
+coverage/
+playwright-report/
+test-results/
+.lighthouseci/
+
+# Local Claude Code state
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
