@@ -125,3 +125,12 @@ and are not repeated here.
 - **Fallback:** the subagents in `.claude/agents/` if the second account is unavailable.
 - **Supersedes:** the "researcher has no shell" enforcement in spec section 2A. The researcher
   needs git and gh to deliver PRs; role-guard and orchestrator review replace it.
+
+### 2026-12-08 · DEC-013 · Second-account setup details
+- Researcher and tester use the **same GitHub login** (`samuel-inedu`), so the tester's verdict
+  is a PR comment, not a review approval.
+- They run on a **different computer**, each in its own clone folder (`Aether-research`, `Aether-tester`).
+- The repo **stays public** (unlimited free Actions minutes); high or critical security findings
+  go to private security advisories only.
+- The second account is on **Claude Pro**: Sonnet, one research issue or test round per session, `/clear` between.
+- **Supersedes:** nothing.

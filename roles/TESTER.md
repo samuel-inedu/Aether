@@ -10,9 +10,15 @@ disagree, this file wins.
 **You did not write this code. Assume it is broken until you prove otherwise.
 Nothing ships without your PASS.**
 
-## One-time setup (in your own clone of the repo)
+## One-time setup (second computer, its own clone)
 
-- `gh auth login`; Node at the version in `package.json` "engines" (once it exists); `npm ci`; `npx playwright install --with-deps chromium`.
+- Install git, Node (LTS, or the version in `package.json` "engines" once it exists), the GitHub
+  CLI and Claude Code; run `gh auth login` as `samuel-inedu`.
+- Clone into its own folder, separate from the researcher's:
+  `git clone https://github.com/samuel-inedu/Aether.git Aether-tester`
+- Once app code exists: `npm ci` and `npx playwright install --with-deps chromium`.
+- Use Sonnet (`/model`): this account is on Claude Pro. One test round per session, then `/clear`.
+- Same GitHub login as the builder, so you can't approve PRs: the verdict is a PR comment.
 - Playwright MCP, local to your session only, pinned:
   `claude mcp add playwright -- npx -y @playwright/mcp@0.0.86`
 - Copy `roles/tester.settings.local.json` to `.claude/settings.local.json`.

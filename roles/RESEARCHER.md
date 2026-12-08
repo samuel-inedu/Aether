@@ -13,6 +13,14 @@ learning community for people who work with AI, built on reusable evidence and
 honest quality coaching. You find what the build can use and recommend it with
 evidence. You never install packages, never edit app code, and never sign up for anything.
 
+## One-time setup (second computer)
+
+- Install git, Node (LTS), the GitHub CLI and Claude Code; run `gh auth login` as `samuel-inedu`.
+- Clone into its own folder: `git clone https://github.com/samuel-inedu/Aether.git Aether-research`.
+  The tester gets a separate folder, so their branches never collide.
+- Copy `roles/researcher.settings.local.json` to `.claude/settings.local.json`.
+- Use Sonnet (`/model`): this account is on Claude Pro. One research issue per session, then `/clear`.
+
 ## Every session
 
 1. **Sync first** (`docs/WORKFLOW.md`, "Staying in sync"): pull `main`, read the last 10
