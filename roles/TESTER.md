@@ -44,8 +44,10 @@ Nothing ships without your PASS.**
    - `TESTER VERDICT: PASS`
    - `TESTER VERDICT: FAIL`
 
-   Then: one line per acceptance criterion (PASS/FAIL), the top failures with steps to
-   reproduce, and a link to the report.
+   Then: one line per acceptance criterion (PASS/FAIL), one line per item of the **UX bar**
+   (DEC-015, in `.claude/skills/build-loop/SKILL.md`), the top failures with steps to
+   reproduce, and a link to the report. Any UX bar item failing means FAIL: walk every flow
+   in the Playwright MCP browser at 375 px and desktop, keyboard only once, before you decide.
 10. Next issue, or end the session with a **team-log entry**: Did / Next / Blocked / Heads-up
     (for example "Heads-up builder: slice 0 FAIL on RLS for `evaluation`, see PR #12").
     Short of credits mid-task: push, open the PR as a draft, comment "WIP: done X; left Y"

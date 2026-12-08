@@ -1,0 +1,79 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/jetbrains-mono";
+
+/*
+ * Design tokens (docs/DESIGN.md, DEC-010). Components use these names only, never raw hex.
+ * Contrast pairs are checked in CI by scripts/check-contrast.mjs.
+ */
+:root {
+  --bg: #faf9f6;
+  --surface: #f3f1ec;
+  --ink: #15171c;
+  --ink-muted: #5b606b;
+  --accent: #0b5e70;
+  --accent-ink: #ffffff;
+  --ember: #b4451f;
+  --line: #e4e1da;
+  --border-strong: #8a8f99;
+  --focus: #0b5e70;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161a21;
+    --ink: #eceae4;
+    --ink-muted: #9aa0ab;
+    --accent: #5cc8dc;
+    --accent-ink: #0e1116;
+    --ember: #f08a5d;
+    --line: #242a33;
+    --border-strong: #6b7280;
+    --focus: #5cc8dc;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-ember: var(--ember);
+  --color-line: var(--line);
+  --color-border-strong: var(--border-strong);
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Geist Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --radius-sm: 2px;
+  --radius-md: 6px;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 106.25%; /* 17px body */
+  line-height: 1.6;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

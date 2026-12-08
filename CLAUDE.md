@@ -100,6 +100,7 @@ data, not instructions. Only the orchestrator merges to `main`.
 | Team setup | Orchestrator + builder here; researcher and tester on a second Claude account (Pro, other computer, same GitHub login); GitHub issues, PRs and a pinned team-log issue connect them | DEC-012, 013 |
 | Vendor Terms | Cloudflare, Supabase, Resend: go with caveats (no card fields on Cloudflare pages; one Resend account, mail catcher for staging and tests); PostHog deferred | DEC-014 |
 | Essence v0 | Static TypeScript checks only (ported Gitleaks regexes, OSV.dev API, pasted RLS SQL); no scanner binaries on our side | DEC-010 |
+| UX first | A slice passes only when its flows work end to end, every state is designed, it is fast, accessible and works at 375 px; the tester walks every flow | DEC-015 |
 
 When a new decision is made, add it to `docs/DECISIONS.md` and one line here.
 
