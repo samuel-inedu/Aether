@@ -28,3 +28,9 @@ Thumbs.db
 .vscode/
 .idea/
 *.log
+
+# build caches
+*.tsbuildinfo
+next-env.d.ts
+.lighthouseci/
+test-results/
