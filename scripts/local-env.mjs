@@ -2,12 +2,9 @@
 // Prints app env vars for the local Supabase stack (npm run db:start), as NAME=value lines.
 // CI appends them to $GITHUB_ENV; locally: node scripts/local-env.mjs > .env.local
 // Local keys are the CLI's public development defaults, not secrets.
-import { execFileSync } from "node:child_process";
+import { execSync } from "node:child_process";
 
-const raw = execFileSync(process.platform === "win32" ? "npm.cmd" : "npm", ["exec", "--", "supabase", "status", "-o", "env"], {
-  encoding: "utf8",
-  shell: process.platform === "win32",
-});
+const raw = execSync("npm exec -- supabase status -o env", { encoding: "utf8" });
 
 const status = {};
 for (const line of raw.split(/\r?\n/)) {

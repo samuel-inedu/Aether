@@ -26,7 +26,7 @@
     "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "db:studio": "supabase start",
-    "seed:users": "node scripts/seed-users.mjs",
+    "seed:users": "node --env-file-if-exists=.env.local scripts/seed-users.mjs",
     "lhci": "lhci autorun",
     "env:local": "node scripts/local-env.mjs"
   },

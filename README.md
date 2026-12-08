@@ -40,7 +40,7 @@ You need Node 22 or newer, Docker Desktop (running), and git. Windows, macOS and
    It applies everything in `supabase/migrations/` automatically.
 3. Write your local settings (local-only keys that the Supabase CLI prints; not secrets):
    ```
-   npm run env:local > .env.local
+   npm run --silent env:local >> .env.local
    ```
    `.env.example` lists every variable the app reads, with no values.
 4. Create the test users, one per role (`member`, `builder`, `client`, `steward`, `admin`

@@ -15,7 +15,7 @@ declare global {
 }
 
 /**
- * Cloudflare Turnstile bot check. Renders a hidden `cf-turnstile-response` input for the form.
+ * Cloudflare Turnstile bot check. The widget adds its own hidden `cf-turnstile-response` input to the form.
  * Change `resetKey` after a failed submit: tokens are single-use.
  */
 export function Turnstile({ resetKey }: { resetKey?: unknown }) {
@@ -23,7 +23,6 @@ export function Turnstile({ resetKey }: { resetKey?: unknown }) {
   const box = useRef<HTMLDivElement>(null);
   const widget = useRef<string | null>(null);
   const [ready, setReady] = useState(false);
-  const [token, setToken] = useState("");
 
   useEffect(() => {
     if (!ready || !siteKey || !box.current || !window.turnstile || widget.current) return;
@@ -31,9 +30,7 @@ export function Turnstile({ resetKey }: { resetKey?: unknown }) {
       sitekey: siteKey,
       theme: "auto",
       size: "flexible",
-      callback: (t: string) => setToken(t),
-      "expired-callback": () => setToken(""),
-      "error-callback": () => setToken(""),
+      "refresh-expired": "auto",
     });
     return () => {
       if (widget.current) window.turnstile?.remove(widget.current);
@@ -43,7 +40,6 @@ export function Turnstile({ resetKey }: { resetKey?: unknown }) {
 
   useEffect(() => {
     if (resetKey === undefined || !widget.current) return;
-    setToken("");
     window.turnstile?.reset(widget.current);
   }, [resetKey]);
 
@@ -56,7 +52,6 @@ export function Turnstile({ resetKey }: { resetKey?: unknown }) {
         onReady={() => setReady(true)}
       />
       <div ref={box} className="min-h-[65px]" />
-      <input type="hidden" name="cf-turnstile-response" value={token} />
     </>
   );
 }

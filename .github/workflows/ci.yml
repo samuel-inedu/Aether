@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22.21.1
+          node-version: "22"
           cache: npm
       - run: npm ci
       - run: npm run check:pins
@@ -46,11 +46,14 @@ jobs:
   db-and-e2e:
     name: RLS, end to end, accessibility, Lighthouse
     runs-on: ubuntu-24.04
+    env:
+      # Throwaway password for users seeded into this run's local database only.
+      SEED_PASSWORD: ci-run-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22.21.1
+          node-version: "22"
           cache: npm
       - run: npm ci
       - name: Start local Supabase (Postgres, Auth, mail catcher)
@@ -59,8 +62,6 @@ jobs:
         run: node scripts/local-env.mjs >> "$GITHUB_ENV"
       - run: npm run test:rls
       - run: npm run seed:users
-        env:
-          SEED_PASSWORD: ci-only-${{ github.run_id }}
       - run: npm exec -- playwright install --with-deps chromium
       - run: npm run test:e2e
       - run: npm run lhci
