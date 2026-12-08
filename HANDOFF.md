@@ -22,12 +22,15 @@ Updated 2026-12-08 by Samuel's Claude (orchestrator). Phase: slice 0 ready to st
 - Team split (DEC-012): researcher and tester run on a second Claude account from `roles/RESEARCHER.md` and `roles/TESTER.md`; GitHub issues, PRs, the `role-guard` check and a pinned `team-log` issue connect them (`docs/WORKFLOW.md`).
 
 ## Left (in order)
-1. Start slice 0 in a **fresh session** ("Build slice 0 from docs/specs/slice-0-foundation.md").
-   First step: the vendor Terms check, issued as a research issue for the researcher session; merge its PR and log the result. Then Samuel creates the
-   accounts, backup repo, age key and Actions secrets (spec "Order of work" step 0). Then the CPU spike.
-2. Decisions that wait for their slice: sending domain (1); free AI judge and the user-CI Action (3);
+1. **Samuel creates the accounts** (slice 0 spec, step 0.2-0.3): check OFAC's list for Nigeria, then (no VPN)
+   two Supabase Free projects in an EU region (aether-prod, aether-staging), a Cloudflare account, a Resend
+   account, a private repo samuel-inedu/aether-backups, an age key pair, and the GitHub Actions secrets.
+   The vendor Terms check is done (DEC-014): go with caveats, PostHog deferred.
+2. Then start slice 0 in a **fresh session** ("Build slice 0 from docs/specs/slice-0-foundation.md"),
+   beginning with the Workers CPU spike.
+3. Decisions that wait for their slice: sending domain (1); free AI judge and the user-CI Action (3);
    Offers scope (4); entity/CAC, lawyer, DPO, EU/UK users in beta (before the beta gate).
-3. Samuel's Demand Track (week 1): 10 Mom Test interviews (script in docs/research/wedge-clients.md),
+4. Samuel's Demand Track (week 1): 10 Mom Test interviews (script in docs/research/wedge-clients.md),
    waitlist page, 15-25 builders, 5 real briefs before slice 4.
 
 ## Watch out
@@ -39,5 +42,5 @@ Updated 2026-12-08 by Samuel's Claude (orchestrator). Phase: slice 0 ready to st
 - Samuel's machine has plugins others won't: Install Checkpoint pauses any command containing `npx`
   (approve or review it); a construction-gate hook blocks Claude from editing `.claude/settings.json` and `.claude/hooks/`.
 - Slice 0 must start with the Workers 10 ms CPU spike (STACK.md); fall back to Netlify if it fails.
-- Read the commercial-use clauses in each vendor's Terms before any sign-up.
+- Vendor caveats (DEC-014): no card fields on Cloudflare pages; one Resend account shared by prod and staging (100/day), so tests use a mail catcher; no PostHog.
 - Samuel is on Claude Pro: keep research budgets and run one slice per session.

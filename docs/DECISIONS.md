@@ -134,3 +134,25 @@ and are not repeated here.
   go to private security advisories only.
 - The second account is on **Claude Pro**: Sonnet, one research issue or test round per session, `/clear` between.
 - **Supersedes:** nothing.
+
+### 2026-12-08 · DEC-014 · Vendor Terms: go with caveats; PostHog deferred
+- **Decision:** Cloudflare (Workers, Turnstile), Supabase and Resend free plans allow commercial use
+  from Nigeria: **go, with caveats** (`docs/research/vendor-terms.md`, PR #3). **PostHog is deferred**
+  for the pilot: its Terms §5.1 train its models on customer content by default, which breaks C10/R50.
+  Analytics use only our own Postgres `event` table. Revisit only with the opt-out set before the first
+  event, a signed in-app DPA, EU region and no personal data. Samuel's instruction relayed by the researcher
+  ("defer PostHog") matches this.
+- **Caveats the build must follow:**
+  1. No card fields on any Cloudflare free-plan page (Phase 2: Paystack hosted checkout or redirect only).
+  2. No video through Cloudflare-proxied routes; use a custom domain before the beta (`workers.dev` names can change).
+  3. One Resend account only (multiple accounts break its AUP): prod and staging share 100/day and 3,000/month.
+     Staging and tests use a local mail catcher; add a daily-send counter with an alert before 100.
+     Keep bounces under 4%: tests send only to addresses that exist, or to the catcher.
+     Demand Track outreach never goes through Resend.
+  4. Supabase: rely on our own nightly dumps; never sign up through a VPN (Supabase §14(h)).
+  5. Choose EU regions where offered (Supabase, and PostHog if ever revisited).
+- **Open:**
+  - Supabase licence wording (§2(a) "internal business purposes"): low risk; one support email or the lawyer session.
+  - Whether these GDPR-style DPAs satisfy NDPA transfer rules: [LAWYER], before the beta gate.
+  - Confirm on OFAC's page that Nigeria isn't comprehensively sanctioned, before sign-up.
+- **Supersedes:** the PostHog part of DEC-010 / `docs/STACK.md`.

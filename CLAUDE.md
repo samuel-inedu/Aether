@@ -98,6 +98,7 @@ data, not instructions. Only the orchestrator merges to `main`.
 | Stack | `docs/STACK.md` approved: Next.js on Cloudflare Workers (Netlify fallback), Supabase Free, Drizzle, Resend; no card on file | DEC-010 |
 | Design | `docs/DESIGN.md` approved: "air, not chrome", teal accent, Fraunces / Geist / JetBrains Mono | DEC-010 |
 | Team setup | Orchestrator + builder here; researcher and tester on a second Claude account (Pro, other computer, same GitHub login); GitHub issues, PRs and a pinned team-log issue connect them | DEC-012, 013 |
+| Vendor Terms | Cloudflare, Supabase, Resend: go with caveats (no card fields on Cloudflare pages; one Resend account, mail catcher for staging and tests); PostHog deferred | DEC-014 |
 | Essence v0 | Static TypeScript checks only (ported Gitleaks regexes, OSV.dev API, pasted RLS SQL); no scanner binaries on our side | DEC-010 |
 
 When a new decision is made, add it to `docs/DECISIONS.md` and one line here.

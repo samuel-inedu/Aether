@@ -19,9 +19,8 @@ None yet. The Demand Track starts this week. Slice 0 has no user-facing copy.
 
 ## Order of work
 0. **Samuel-only setup (Claude can't do these: accounts and secrets).**
-   1. Orchestrator first reads the Terms of Service for Cloudflare, Supabase, Resend,
-      PostHog and Turnstile, confirms commercial use is allowed on the free plans and
-      logs it in DECISIONS.md. **Stop if any forbids it.**
+   1. ~~Vendor Terms check~~ **done** (DEC-014, PR #3): go with caveats; PostHog deferred.
+      Before signing up, check OFAC's country list for Nigeria; never sign up through a VPN.
    2. Samuel creates: two Supabase Free projects (`aether-prod`, `aether-staging`, nearest
       region to Lagos), a Cloudflare account, a private repo `samuel-inedu/aether-backups`,
       and an `age` key pair (private key kept offline and in a password manager).
@@ -50,7 +49,7 @@ None yet. The Demand Track starts this week. Slice 0 has no user-facing copy.
 7. **Events (spec 14A):** an `event` table (name, actor_id nullable, subject type and id, properties JSON, occurred_at with time zone) and one typed `track()` helper. The event-name union contains every 14A name. `signup` fires on sign-up; `ai_call` has a `cost_minor` + `currency` shape. Events are insert-only for clients, and no one can read other users' events.
 8. **Money and time helpers:** a `Money` type (integer minor units + ISO 4217 code), with no floats anywhere (lint rule or test). Deadlines are stored as `timestamptz` plus an IANA time-zone column. A business-days helper is unit-tested, including a deadline across a weekend.
 9. **Payout abstraction:** a `PayoutProvider` interface and a `RecordedOnlyProvider` implementation, so Phase 1 records payments and never moves money. Unit tests only, no provider SDK.
-10. **Auth scaffold:** email (with verification), GitHub and Google sign-in through Supabase Auth; Turnstile on the email sign-up form; sign-out; an 18+ checkbox at sign-up stored on `profile` (DEC-008). Supabase Auth's SMTP is Resend, or a documented TODO if the sending domain isn't chosen yet.
+10. **Auth scaffold:** email (with verification), GitHub and Google sign-in through Supabase Auth; Turnstile on the email sign-up form; sign-out; an 18+ checkbox at sign-up stored on `profile` (DEC-008). Supabase Auth's SMTP is Resend (one account shared by prod and staging, DEC-014), or a documented TODO if the sending domain isn't chosen yet. Local and CI email goes to a mail catcher, never to Resend. A daily-send counter alerts before 100.
 11. **Backups:** a nightly GitHub Actions workflow dumps `aether-prod` through the session pooler, encrypts with `age`, uploads to the private backup repo as a release asset, and prunes to 14 daily + 8 weekly. A plaintext dump never touches the public repo or its artifacts. A **restore test** loads the latest dump into a Postgres service container matching Supabase's major version and checks row counts. Samuel does one full manual restore and records it in DECISIONS.md.
 12. **Keep-awake:** a workflow every 3 days makes one trivial read against both projects.
 13. **No-execution guard:** a CI check fails if server code imports `child_process`, `vm`, `eval`, or `new Function` (R46), with a short allowlist for build tooling only.
@@ -82,7 +81,7 @@ None user-facing. The placeholder copy makes no claims beyond the benefit line.
 next 16.5.1, @opennextjs/cloudflare 1.20.20, wrangler 4.148.0, @supabase/supabase-js, @supabase/ssr, drizzle-orm 0.45.4 + drizzle-kit, tailwindcss v4 + @tailwindcss/postcss, vitest, @playwright/test, @axe-core/playwright, @lhci/cli, @fontsource-variable/{fraunces,geist,jetbrains-mono}. Source: docs/STACK.md (DEC-010). Anything else needs a research note or a DECISIONS entry first.
 
 ## Out of scope
-Profiles UI (slice 1), proof-of-work (2), Essence (3), PostHog (add when the first user-facing slice ships), email templates beyond auth, payments.
+PostHog (deferred, DEC-014). Profiles UI (slice 1), proof-of-work (2), Essence (3), email templates beyond auth, payments.
 
 ## Open questions for Samuel
 - Sending domain for auth email (can be a TODO until slice 1).

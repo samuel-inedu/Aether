@@ -22,7 +22,7 @@ Nothing gets installed or signed up for until Samuel approves this file.
 | CI / previews | GitHub Actions on the public repo; Workers preview URLs against the staging DB | Workers Builds | Free for public repos [verify] |
 | Backups | Nightly `pg_dump`, encrypted with `age`, kept as a release asset in a private repo `samuel-inedu/aether-backups`; restore tested in slice 0 | Backblaze B2 | Supabase Free has no automatic backups. The public repo must never hold plaintext dumps |
 | Keep-awake | GitHub Actions ping every 3 days to both Supabase projects | none | Supabase Free pauses after one week of inactivity |
-| Errors + analytics | Our own Postgres `event` table (spec 14A) + PostHog Cloud EU, no personal data sent | Sentry Free | Events are needed for metrics anyway |
+| Errors + analytics | Our own Postgres `event` table (spec 14A) only. PostHog deferred (DEC-014: trains on customer data by default) | Sentry Free [check its Terms first] | Events are needed for metrics anyway |
 | UI | Tailwind v4 tokens, Radix primitives, shadcn/ui as restyled source, Motion, Lucide | React Aria | See `docs/DESIGN.md` |
 | Fonts | Self-hosted via `@fontsource-variable` (Fraunces, Geist, JetBrains Mono) | Instrument Serif, Inter | No third-party font requests (NDPA/GDPR) |
 | Payments | **None in Phase 1** (recorded by both sides). Data model ready: minor units, ledger, payout abstraction | Phase 2: Paystack split payments; Flutterwave runner-up | Aether never holds funds (report 3) |
