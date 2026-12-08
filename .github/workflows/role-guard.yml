@@ -1,0 +1,31 @@
+name: role-guard
+# Fails PRs from research/* or tester/* branches that touch files outside the role's scope.
+# Scopes are defined in docs/WORKFLOW.md.
+on: pull_request
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  scope:
+    if: startsWith(github.head_ref, 'research/') || startsWith(github.head_ref, 'tester/')
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check changed files against the role's scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_REF: ${{ github.head_ref }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          files=$(gh pr diff "$PR" --name-only --repo "$GITHUB_REPOSITORY")
+          case "$HEAD_REF" in
+            research/*) allowed='^docs/research/' ;;
+            tester/*)   allowed='^(tests/|e2e/|docs/test-reports/|playwright\.config\.|vitest\.config\.|lighthouserc|.*\.(test|spec)\.(ts|tsx|js|mjs)$)' ;;
+          esac
+          bad=$(printf '%s\n' "$files" | grep -Ev "$allowed" || true)
+          if [ -n "$bad" ]; then
+            echo "::error::Branch $HEAD_REF changed files outside its role scope:"
+            printf '%s\n' "$bad"
+            exit 1
+          fi
+          echo "All changed files are inside the scope of $HEAD_REF."

@@ -110,3 +110,18 @@ and are not repeated here.
   with a "Start here" section, and `HANDOFF.md` and `README.md` carry the resume prompt.
 - **Reason:** Samuel's Pro plan runs out mid-work; chat history is not shared.
 - **Supersedes:** DEC-005's "no commits yet".
+
+### 2026-12-08 · DEC-012 · Researcher and tester run on a second Claude account, synced through GitHub
+- **Decision:** Samuel's main account runs the orchestrator and builder. A second Claude account
+  runs the researcher and the tester as separate chats, each following its file in `roles/`.
+  Work orders are GitHub issues (`role:research`, `role:test`); results come back as PRs on
+  `research/*` and `tester/*` branches, plus a `TESTER VERDICT: PASS|FAIL` comment on the
+  builder PR. A pinned `team-log` issue keeps all roles in sync: each reads the last 10 entries
+  at session start and posts Did / Next / Blocked / Heads-up at the end. The `role-guard`
+  GitHub check enforces each role's file scope. Only the orchestrator merges to `main`.
+  High or critical security findings go to private security advisories.
+- **Reason:** separate credit pools; the tester stays independent of the builder's reasoning; all
+  three must follow each other (Samuel's request).
+- **Fallback:** the subagents in `.claude/agents/` if the second account is unavailable.
+- **Supersedes:** the "researcher has no shell" enforcement in spec section 2A. The researcher
+  needs git and gh to deliver PRs; role-guard and orchestrator review replace it.

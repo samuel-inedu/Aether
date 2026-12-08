@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(./src/**)",
+      "Edit(./app/**)",
+      "Edit(./supabase/**)",
+      "Edit(./tests/**)",
+      "Edit(./e2e/**)",
+      "Edit(./.github/**)",
+      "Edit(./.claude/**)",
+      "Edit(./roles/**)",
+      "Edit(./CLAUDE.md)",
+      "Edit(./HANDOFF.md)",
+      "Edit(./README.md)",
+      "Edit(./package.json)",
+      "Edit(./docs/MASTER_SPEC.md)",
+      "Edit(./docs/DECISIONS.md)",
+      "Edit(./docs/specs/**)",
+      "Bash(gh pr merge *)",
+      "Bash(gh issue close *)",
+      "Bash(git push origin main)",
+      "Bash(git push origin HEAD:main)"
+    ]
+  }
+}

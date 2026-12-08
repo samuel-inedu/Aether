@@ -19,9 +19,11 @@ Updated 2026-12-08 by Samuel's Claude (orchestrator). Phase: slice 0 ready to st
 - `docs/STACK.md` and `docs/DESIGN.md` **approved** (DEC-010), at $0 with no card on file.
 - Slice 0 spec: `docs/specs/slice-0-foundation.md` (approved for build).
 
+- Team split (DEC-012): researcher and tester run on a second Claude account from `roles/RESEARCHER.md` and `roles/TESTER.md`; GitHub issues, PRs, the `role-guard` check and a pinned `team-log` issue connect them (`docs/WORKFLOW.md`).
+
 ## Left (in order)
 1. Start slice 0 in a **fresh session** ("Build slice 0 from docs/specs/slice-0-foundation.md").
-   First step: read each vendor's Terms for commercial use and log them. Then Samuel creates the
+   First step: the vendor Terms check, issued as a research issue for the researcher session; merge its PR and log the result. Then Samuel creates the
    accounts, backup repo, age key and Actions secrets (spec "Order of work" step 0). Then the CPU spike.
 2. Decisions that wait for their slice: sending domain (1); free AI judge and the user-CI Action (3);
    Offers scope (4); entity/CAC, lawyer, DPO, EU/UK users in beta (before the beta gate).
