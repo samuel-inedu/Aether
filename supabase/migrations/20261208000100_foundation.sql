@@ -177,9 +177,10 @@ create table public.event (
   -- ai_call carries its cost as integer minor units plus an ISO 4217 code (X10).
   check (
     name <> 'ai_call'
-    or (jsonb_typeof(properties -> 'cost_minor') = 'number'
+    -- coalesce: a missing key yields NULL, and a NULL check would pass.
+    or coalesce(jsonb_typeof(properties -> 'cost_minor') = 'number'
         and (properties ->> 'cost_minor') ~ '^[0-9]+$'
-        and (properties ->> 'currency') ~ '^[A-Z]{3}$')
+        and (properties ->> 'currency') ~ '^[A-Z]{3}$', false)
   )
 );
 create index event_name_time_idx on public.event (name, occurred_at);
@@ -326,8 +327,9 @@ create policy skill_read_all on public.skill for select to anon, authenticated u
 revoke insert, update, delete on public.skill from anon, authenticated;
 
 -- artifact
+-- Owner check inline first: during INSERT ... RETURNING the helper can't see the new row yet.
 create policy artifact_select on public.artifact for select to anon, authenticated
-  using (public.can_view_artifact(id));
+  using (owner_id = (select auth.uid()) or public.can_view_artifact(id));
 create policy artifact_insert on public.artifact for insert to authenticated
   with check (owner_id = (select auth.uid()));
 create policy artifact_update on public.artifact for update to authenticated

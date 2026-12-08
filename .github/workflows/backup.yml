@@ -1,0 +1,122 @@
+name: backup
+
+# Nightly encrypted dump of aether-prod to the private repo samuel-inedu/aether-backups (spec slice 0, criterion 11).
+# The plaintext dump only exists on the runner's disk: it is test-restored into a throwaway Postgres,
+# then encrypted with age, then shredded. No private key is stored in GitHub; Samuel's manual restore
+# (docs/RUNBOOK-backup.md) covers decryption.
+on:
+  schedule:
+    - cron: "23 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-24.04
+    env:
+      BACKUP_REPO: samuel-inedu/aether-backups
+    services:
+      restore:
+        # Same image family and major version as Supabase (supabase/config.jsonc: db.major_version).
+        image: supabase/postgres:17.12.0.006
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 30
+    steps:
+      - name: Check secrets are set
+        env:
+          DB: ${{ secrets.SUPABASE_DB_URL_SESSION_POOLER }}
+          AGE: ${{ secrets.AGE_PUBLIC_KEY }}
+          TOKEN: ${{ secrets.BACKUP_REPO_TOKEN }}
+        run: |
+          missing=""
+          [ -n "$DB" ] || missing="$missing SUPABASE_DB_URL_SESSION_POOLER"
+          [ -n "$AGE" ] || missing="$missing AGE_PUBLIC_KEY"
+          [ -n "$TOKEN" ] || missing="$missing BACKUP_REPO_TOKEN"
+          if [ -n "$missing" ]; then echo "::error::Missing secrets:$missing (see docs/RUNBOOK-backup.md)"; exit 1; fi
+
+      - name: Install pg_dump 17 and age
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt noble-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client-17 age
+
+      - name: Dump aether-prod
+        env:
+          DB: ${{ secrets.SUPABASE_DB_URL_SESSION_POOLER }}
+        run: |
+          set -euo pipefail
+          echo "STAMP=$(date -u +%Y-%m-%dT%H%MZ)" >> "$GITHUB_ENV"
+          /usr/lib/postgresql/17/bin/pg_dump "$DB" --format=custom --no-owner --no-privileges \
+            --schema=public --schema=auth -f dump.pgc
+          /usr/lib/postgresql/17/bin/psql "$DB" -tAc \
+            "select 'profile', count(*) from public.profile union all select 'artifact', count(*) from public.artifact union all select 'event', count(*) from public.event" \
+            | sort > expected.txt
+
+      - name: Restore test (throwaway Postgres, row counts must match)
+        env:
+          PGPASSWORD: postgres
+        run: |
+          set -euo pipefail
+          R="postgresql://postgres:postgres@localhost:5432/postgres"
+          /usr/lib/postgresql/17/bin/pg_restore -d "$R" --no-owner --no-privileges --clean --if-exists \
+            --schema=public --schema=auth dump.pgc 2> restore.log || true
+          /usr/lib/postgresql/17/bin/psql "$R" -tAc \
+            "select 'profile', count(*) from public.profile union all select 'artifact', count(*) from public.artifact union all select 'event', count(*) from public.event" \
+            | sort > actual.txt
+          echo "expected:"; cat expected.txt; echo "restored:"; cat actual.txt
+          if ! diff -q expected.txt actual.txt; then
+            echo "::error::Restored row counts differ from production"; tail -20 restore.log; exit 1
+          fi
+
+      - name: Encrypt, then shred the plaintext
+        env:
+          AGE: ${{ secrets.AGE_PUBLIC_KEY }}
+        run: |
+          set -euo pipefail
+          age -r "$AGE" -o "aether-prod-$STAMP.pgc.age" dump.pgc
+          shred -u dump.pgc expected.txt actual.txt
+          ls -la ./*.age
+
+      - name: Upload as a release in the private backup repo
+        env:
+          GH_TOKEN: ${{ secrets.BACKUP_REPO_TOKEN }}
+        run: |
+          set -euo pipefail
+          weekly=""
+          [ "$(date -u +%u)" = "7" ] && weekly=" (weekly)"
+          gh release create "backup-$STAMP" "aether-prod-$STAMP.pgc.age" \
+            --repo "$BACKUP_REPO" --title "aether-prod $STAMP$weekly" \
+            --notes "Encrypted with age. Restore steps: docs/RUNBOOK-backup.md in samuel-inedu/Aether."
+
+      - name: Prune to 14 daily + 8 weekly
+        env:
+          GH_TOKEN: ${{ secrets.BACKUP_REPO_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release list --repo "$BACKUP_REPO" --limit 200 --json tagName,name,createdAt \
+            --jq 'sort_by(.createdAt) | reverse | .[] | [.tagName, (.name | test("weekly") | tostring)] | @tsv' > releases.tsv
+          daily=0; weekly=0
+          while IFS=$'\t' read -r tag isweekly; do
+            if [ "$isweekly" = "true" ]; then
+              weekly=$((weekly+1)); [ $weekly -le 8 ] && continue
+            else
+              daily=$((daily+1)); [ $daily -le 14 ] && continue
+            fi
+            echo "Deleting $tag"
+            gh release delete "$tag" --repo "$BACKUP_REPO" --yes --cleanup-tag
+          done < releases.tsv
+
+      - name: Always remove plaintext
+        if: always()
+        run: rm -f dump.pgc expected.txt actual.txt restore.log
