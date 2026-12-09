@@ -37,3 +37,12 @@ description: The loop every Aether slice follows (spec section 13). Use when sta
 - Every event the spec names gets tracked when its feature is built.
 - No new dependency without a research note or decision entry, pinned.
 - Stop after three identical failures.
+
+## UX bar (DEC-015): no PASS without it
+
+- Every flow in the slice spec works end to end on a real database: no dead buttons, mocks or "coming soon".
+- Empty, loading, error, success and not-found/no-permission states are designed, in plain words.
+  Errors keep what the user typed.
+- Mobile LCP < 2.5 s, CLS < 0.1, feedback within 100 ms of any action.
+- Keyboard only, axe clean, AA contrast, 375 px wide, reduced motion.
+- The tester walks every flow in a real browser; the demo note says exactly how to try it.

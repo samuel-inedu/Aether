@@ -156,3 +156,20 @@ and are not repeated here.
   - Whether these GDPR-style DPAs satisfy NDPA transfer rules: [LAWYER], before the beta gate.
   - Confirm on OFAC's page that Nigeria isn't comprehensively sanctioned, before sign-up.
 - **Supersedes:** the PostHog part of DEC-010 / `docs/STACK.md`.
+
+### 2026-12-08 · DEC-015 · Functionality and user experience come first
+- **Decision:** Samuel: "I really care about functionality and user experience." A slice is not done
+  because its code exists: it is done when a real person can complete its flows end to end and the
+  experience feels finished. Every slice must meet this UX bar before the tester may give PASS:
+  1. **Works for real:** every flow in the slice spec completes end to end against a real database
+     (no mocks, dead buttons, placeholder pages or "coming soon" in shipped UI).
+  2. **Every state designed:** empty, loading, error, success, and not-found or no-permission, with plain
+     words that say what happened and what to do next. Errors never lose what the user typed.
+  3. **Fast and steady:** LCP under 2.5 s and CLS under 0.1 on mobile (LHCI); actions show feedback within
+     100 ms; no layout jumps.
+  4. **Everyone can use it:** keyboard only, screen reader names, axe clean, contrast AA, works at 375 px
+     wide and with reduced motion.
+  5. **Copy is human:** short, specific, no jargon or slop (DESIGN.md voice).
+  6. **Walked through:** the tester clicks through every flow in a real browser (Playwright MCP) and the
+     demo note to Samuel says exactly how to try it.
+- **Supersedes:** nothing; it tightens the build loop and the tester's PASS rule.
