@@ -34,3 +34,5 @@ Thumbs.db
 next-env.d.ts
 .lighthouseci/
 test-results/
+.wrangler/
+.dev.vars*
