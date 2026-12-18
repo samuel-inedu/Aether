@@ -1,0 +1,12 @@
+{
+  "name": "aether",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "web:dev": "pnpm --filter web dev",
+    "web:build": "pnpm --filter web build",
+    "web:lint": "pnpm --filter web lint",
+    "web:typecheck": "pnpm --filter web typecheck",
+    "web:test": "pnpm --filter web test"
+  }
+}
