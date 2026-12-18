@@ -1,0 +1,60 @@
+{
+  "fixture_version": 1,
+  "fictional": true,
+  "slug": "ledgerly",
+  "name": "Ledgerly",
+  "category": [
+    "fintech"
+  ],
+  "business_description": "Fictional bookkeeping app for freelancers.",
+  "audiences": [
+    "freelancers",
+    "sole traders"
+  ],
+  "traits": [
+    "trustworthy",
+    "clear",
+    "approachable"
+  ],
+  "avoid_traits": [
+    "intimidating",
+    "flashy"
+  ],
+  "visual_identity": {
+    "color_roles": {
+      "primary": "#1D4ED8",
+      "secondary": "#10B981",
+      "accents": [],
+      "neutrals": [
+        "#E5E7EB"
+      ],
+      "background": "#FFFFFF",
+      "text": "#0F172A"
+    },
+    "typography": [
+      {
+        "role": "display",
+        "family": "IBM Plex Sans",
+        "weight": 700
+      },
+      {
+        "role": "body",
+        "family": "IBM Plex Sans",
+        "weight": 400
+      }
+    ]
+  },
+  "expected_direction": "Clear blue, generous whitespace, plain sans type.",
+  "sample_brief": {
+    "format": "square",
+    "message": {
+      "headline": "Tax season without the panic",
+      "body": "Ledgerly sorts your receipts as you go, so April is just another month.",
+      "call_to_action": "Start free"
+    }
+  },
+  "references": [],
+  "accepted_outputs": [],
+  "rejected_outputs": [],
+  "notes": "Fictional brand. References and rated outputs are added in M1 (Team A)."
+}

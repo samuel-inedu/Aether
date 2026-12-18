@@ -1,0 +1,60 @@
+{
+  "fixture_version": 1,
+  "fictional": true,
+  "slug": "lumen-skin",
+  "name": "Lumen Skin",
+  "category": [
+    "beauty",
+    "skincare"
+  ],
+  "business_description": "Fictional fragrance-free skincare for sensitive skin, sold online.",
+  "audiences": [
+    "adults 25-45 with sensitive skin"
+  ],
+  "traits": [
+    "calm",
+    "clinical",
+    "warm"
+  ],
+  "avoid_traits": [
+    "cheap-looking",
+    "loud"
+  ],
+  "visual_identity": {
+    "color_roles": {
+      "primary": "#3E6B5C",
+      "secondary": "#C9B8A6",
+      "accents": [],
+      "neutrals": [
+        "#E9E3DA"
+      ],
+      "background": "#F7F3EE",
+      "text": "#1E2622"
+    },
+    "typography": [
+      {
+        "role": "display",
+        "family": "Fraunces",
+        "weight": 400
+      },
+      {
+        "role": "body",
+        "family": "Inter",
+        "weight": 400
+      }
+    ]
+  },
+  "expected_direction": "Muted green and warm neutrals, airy layout, soft serif headline.",
+  "sample_brief": {
+    "format": "portrait",
+    "message": {
+      "headline": "Gentle care for skin that reacts to everything",
+      "body": "Our new barrier serum is fragrance-free, dermatologist-tested and made for daily calm.",
+      "call_to_action": "Shop the serum"
+    }
+  },
+  "references": [],
+  "accepted_outputs": [],
+  "rejected_outputs": [],
+  "notes": "Fictional brand. References and rated outputs are added in M1 (Team A)."
+}

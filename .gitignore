@@ -18,3 +18,12 @@ var/
 backend/var/
 # OS
 .DS_Store
+
+# Generated build/runtime output
+apps/web/public/fonts/
+packages/design-schema/dist/
+data/assets/
+test-results/
+playwright-report/
+data/e2e-assets/
+tests/evals/results/

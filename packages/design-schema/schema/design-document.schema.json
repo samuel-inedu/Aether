@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aether.local/contracts/design-document.schema.json",
+  "title": "DesignDocument",
+  "description": "Canonical editable design document (handover §9.4). Owner: Team C. Consumers: A, B, D. Colours and fonts are token/role references, never raw values. Text is real text.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "document_id", "brand_id", "brand_profile_version", "canvas", "elements"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "document_id": {"type": "string", "format": "uuid"},
+    "brand_id": {"type": "string", "format": "uuid"},
+    "brand_profile_version": {"type": "integer", "minimum": 1},
+    "canvas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height", "unit"],
+      "properties": {
+        "width": {"type": "integer", "minimum": 1, "maximum": 8000},
+        "height": {"type": "integer", "minimum": 1, "maximum": 8000},
+        "unit": {"const": "px"}
+      }
+    },
+    "elements": {
+      "type": "array",
+      "items": {"oneOf": [{"$ref": "#/$defs/ShapeElement"}, {"$ref": "#/$defs/TextElement"}, {"$ref": "#/$defs/ImageElement"}]}
+    }
+  },
+  "$defs": {
+    "ColorToken": {"type": "string", "pattern": "^brand\\.[a-z0-9_.]+$"},
+    "ShapeElement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "shape", "x", "y", "width", "height", "fill_token"],
+      "properties": {
+        "id": {"type": "string"},
+        "name": {"type": ["string", "null"]},
+        "type": {"const": "shape"},
+        "shape": {"type": "string", "enum": ["rectangle", "ellipse"]},
+        "x": {"type": "number"}, "y": {"type": "number"},
+        "width": {"type": "number", "minimum": 0}, "height": {"type": "number", "minimum": 0},
+        "fill_token": {"$ref": "#/$defs/ColorToken"},
+        "corner_radius": {"type": "number", "minimum": 0, "default": 0},
+        "opacity": {"type": "number", "minimum": 0, "maximum": 1, "default": 1}
+      }
+    },
+    "TextElement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "text", "x", "y", "width", "height", "font_role", "color_token", "font_size"],
+      "properties": {
+        "id": {"type": "string"},
+        "name": {"type": ["string", "null"]},
+        "type": {"const": "text"},
+        "text": {"type": "string"},
+        "x": {"type": "number"}, "y": {"type": "number"},
+        "width": {"type": "number", "minimum": 1}, "height": {"type": "number", "minimum": 1},
+        "font_role": {"type": "string", "enum": ["display", "body"]},
+        "color_token": {"$ref": "#/$defs/ColorToken"},
+        "font_size": {"type": "number", "minimum": 4},
+        "min_font_size": {"type": ["number", "null"], "minimum": 4},
+        "line_height": {"type": "number", "minimum": 0.8, "maximum": 3, "default": 1.2},
+        "letter_spacing": {"type": "number", "default": 0},
+        "align": {"type": "string", "enum": ["left", "center", "right"], "default": "left"},
+        "vertical_align": {"type": "string", "enum": ["top", "middle", "bottom"], "default": "top"},
+        "text_case": {"type": "string", "enum": ["none", "upper"], "default": "none"}
+      }
+    },
+    "ImageElement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "asset_id", "x", "y", "width", "height"],
+      "properties": {
+        "id": {"type": "string"},
+        "name": {"type": ["string", "null"]},
+        "type": {"const": "image"},
+        "asset_id": {"type": "string", "format": "uuid"},
+        "x": {"type": "number"}, "y": {"type": "number"},
+        "width": {"type": "number", "minimum": 1}, "height": {"type": "number", "minimum": 1},
+        "fit": {"type": "string", "enum": ["cover", "contain"], "default": "cover"}
+      }
+    }
+  }
+}

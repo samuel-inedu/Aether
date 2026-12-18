@@ -1,0 +1,46 @@
+# AETHER model registry (handover §7.4, ADR-0007). Metadata only: weights never enter Git and are
+# downloaded only after hardware, storage and licence checks (docs/security/licence-inventory.md).
+#
+# Status values: candidate -> benchmarked -> adopted | rejected.
+# A model is "adopted" only with: licence (weights AND code) recorded, commercial use confirmed,
+# a benchmark on the target machine, and an evaluation run on the golden brands.
+schema_version: 1
+updated: 2026-12-18
+
+adopted: []   # M0 uses no ML model: the thin path is deterministic (layouts + renderer).
+
+candidates:
+  # Stage 0 requires one local chat model and one embedding model to be benchmarked. Blocked in the
+  # build container: huggingface.co, ollama.com and registry.ollama.ai are refused by its network
+  # policy. Run `python scripts/doctor.py` on the founder's machine first, then benchmark there.
+  # Exact model IDs, sizes and licences are filled in only after reading each model card; nothing
+  # below has been downloaded or verified yet.
+  - role: chat
+    adapter: openai-compatible (ADR-0016, proposed)
+    status: candidate
+    selection_criteria:
+      - runs on the founder's machine at usable speed (measured, not assumed)
+      - weights licence permits commercial use (checked on the model card, separately from code)
+      - instruction-following and JSON output adequate for interview/brief tasks (golden set)
+    model: null
+    licence: null
+    benchmark: null
+  - role: embedding
+    adapter: engines/model_adapters (M1)
+    status: candidate
+    selection_criteria:
+      - text + image embedding for visual discovery (CLIP-family or similar)
+      - weights licence permits commercial use
+      - fits in memory alongside the API and Postgres
+    model: null
+    licence: null
+    benchmark: null
+  - role: image_generation
+    adapter: engines/generation/adapters (M3)
+    status: deferred
+    note: >-
+      Decide after doctor.py on the founder's machine. The build container is CPU-only (tier C), so
+      local image generation is not viable here; the no-image path is the default and is complete.
+    model: null
+    licence: null
+    benchmark: null

@@ -1,0 +1,8 @@
+{
+  "name": "@aether/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared contracts. JSON Schema in ./schemas is the source of truth; ./ts and ./python are generated (make contracts).",
+  "type": "module",
+  "exports": { ".": "./ts/index.ts" }
+}

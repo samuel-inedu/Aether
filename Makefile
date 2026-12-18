@@ -1,61 +1,93 @@
-# AETHER developer commands. Run `make help`.
+# AETHER developer commands. Run `make help`. All commands run from the repository root.
 SHELL := /bin/bash
-UV    := cd backend && uv run
+UV    := uv run
 PNPM  := pnpm
+ALEMBIC := $(UV) alembic -c services/api/alembic.ini
 
-.PHONY: help setup doctor db-up db-migrate api worker web dev test test-backend test-web \
-        lint typecheck check contracts contracts-check build clean
+.PHONY: help setup doctor db-up db-migrate seed api worker web dev test test-backend test-web \
+        test-renderer test-e2e eval lint format typecheck check contracts contracts-check \
+        renderer build clean
 
 help: ## list commands
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
 
-setup: ## install backend + web dependencies
-	cd backend && uv sync
+setup: ## install Python + Node deps, build the export renderer, create .env
+	uv sync
 	$(PNPM) install
-	@test -f backend/.env || cp backend/.env.example backend/.env
+	$(MAKE) renderer
+	@test -f .env || cp .env.example .env
 
-doctor: ## report local hardware/toolchain (nothing transmitted)
+doctor: ## report local hardware/toolchain (local only, nothing transmitted)
 	python3 scripts/doctor.py
 
 db-up: ## start Postgres+pgvector in Docker (skip if you run Postgres natively)
 	docker compose up -d db
 
 db-migrate: ## apply database migrations
-	$(UV) alembic upgrade head
+	$(ALEMBIC) upgrade head
 
-api: ## run the FastAPI server on :8000
-	$(UV) uvicorn aether.api.main:create_app --factory --reload --host 127.0.0.1 --port 8000
+seed: ## demo account + the five fictional golden brands, one composed post each
+	$(UV) python scripts/seed_demo.py --compose
 
-worker: ## run the background worker
+api: ## FastAPI on :8000 (auto-reload)
+	$(UV) uvicorn app.main:create_app --factory --reload --host 127.0.0.1 --port 8000
+
+worker: ## background worker
 	$(UV) aether-worker
 
-web: ## run the Next.js dev server on :3000
+web: ## Next.js dev server on :3000
 	$(PNPM) --filter web dev
 
-dev: ## run api + worker + web together (Ctrl-C stops all)
+dev: ## api + worker + web together (Ctrl-C stops all)
 	./scripts/dev.sh
 
-test-backend: ## backend tests (needs Postgres; uses aether_test database)
+renderer: ## build the shared export renderer CLI (packages/design-schema/dist/render.mjs)
+	$(PNPM) --filter @aether/design-schema build
+
+test-backend: renderer ## Python tests: API, tenancy, worker, engines, golden renders (aether_test DB)
 	$(UV) pytest -q
 
 test-web: ## web unit tests
 	$(PNPM) --filter web test
 
-test: test-backend test-web ## all tests
+test-renderer: ## renderer unit tests (layout, escaping, rasterisation)
+	$(PNPM) --filter @aether/design-schema test
+
+test-e2e: renderer ## end-to-end in Chromium against real services (aether_e2e DB)
+	$(PNPM) --filter @aether/e2e test
+
+test: test-backend test-renderer test-web ## all unit + integration tests
+
+eval: renderer ## golden-brand benchmark: compose + render all golden brands x formats
+	$(UV) pytest -v tests/evals
 
 lint: ## ruff + eslint
-	$(UV) ruff check . ../scripts
-	$(UV) ruff format --check . ../scripts
+	$(UV) ruff check .
+	$(UV) ruff format --check .
 	$(PNPM) --filter web lint
 
-typecheck: ## mypy (strict) + tsc
+format: ## apply ruff formatting
+	$(UV) ruff format .
+	$(UV) ruff check --fix .
+
+typecheck: ## mypy (strict) + tsc for web, renderer and e2e
 	$(UV) mypy
 	$(PNPM) --filter web typecheck
+	$(PNPM) --filter @aether/design-schema typecheck
+	cd tests/e2e && $(PNPM) exec tsc -p .
 
-contracts: ## regenerate docs/contracts/openapi.json from the API
-	$(UV) python -m aether.tools.export_openapi ../docs/contracts/openapi.json
+contracts: ## regenerate OpenAPI + Python/TS types from the JSON Schema contracts
+	$(UV) python scripts/export_openapi.py
+	$(UV) python scripts/gen_contracts.py
+
+contracts-check: ## fail if generated contracts drifted (CI)
+	$(UV) python scripts/export_openapi.py --check
+	$(UV) python scripts/gen_contracts.py --check
 
 build: ## production build of the web app
 	$(PNPM) --filter web build
 
-check: lint typecheck test ## everything CI runs
+check: lint typecheck contracts-check test ## everything CI runs except e2e
+
+clean: ## remove build output and caches (keeps data/)
+	rm -rf apps/web/.next packages/design-schema/dist .mypy_cache .ruff_cache .pytest_cache

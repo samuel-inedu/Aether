@@ -1,5 +1,9 @@
 packages:
   - "apps/*"
+  - "packages/*"
+  - "tests/e2e"
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
+onlyBuiltDependencies:
+  - esbuild

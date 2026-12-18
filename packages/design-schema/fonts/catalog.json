@@ -1,0 +1,80 @@
+{
+  "fonts": [
+    {
+      "family": "DM Serif Display",
+      "slug": "dm-serif-display",
+      "weights": {
+        "400": "dm-serif-display/dm-serif-display-400.ttf"
+      },
+      "licence": "OFL-1.1",
+      "source": "npm @fontsource/dm-serif-display@5.3.1 (latin subset, converted WOFF->TTF)",
+      "has_licence_file": true
+    },
+    {
+      "family": "Fraunces",
+      "slug": "fraunces",
+      "weights": {
+        "400": "fraunces/fraunces-400.ttf",
+        "700": "fraunces/fraunces-700.ttf"
+      },
+      "licence": "OFL-1.1",
+      "source": "npm @fontsource/fraunces@5.3.2 (latin subset, converted WOFF->TTF)",
+      "has_licence_file": true
+    },
+    {
+      "family": "IBM Plex Sans",
+      "slug": "ibm-plex-sans",
+      "weights": {
+        "400": "ibm-plex-sans/ibm-plex-sans-400.ttf",
+        "700": "ibm-plex-sans/ibm-plex-sans-700.ttf"
+      },
+      "licence": "OFL-1.1",
+      "source": "npm @fontsource/ibm-plex-sans@5.3.1 (latin subset, converted WOFF->TTF)",
+      "has_licence_file": true
+    },
+    {
+      "family": "Inter",
+      "slug": "inter",
+      "weights": {
+        "400": "inter/inter-400.ttf",
+        "700": "inter/inter-700.ttf"
+      },
+      "licence": "OFL-1.1",
+      "source": "npm @fontsource/inter@5.3.2 (latin subset, converted WOFF->TTF)",
+      "has_licence_file": true
+    },
+    {
+      "family": "Karla",
+      "slug": "karla",
+      "weights": {
+        "400": "karla/karla-400.ttf",
+        "700": "karla/karla-700.ttf"
+      },
+      "licence": "OFL-1.1",
+      "source": "npm @fontsource/karla@5.3.1 (latin subset, converted WOFF->TTF)",
+      "has_licence_file": true
+    },
+    {
+      "family": "Space Grotesk",
+      "slug": "space-grotesk",
+      "weights": {
+        "400": "space-grotesk/space-grotesk-400.ttf",
+        "700": "space-grotesk/space-grotesk-700.ttf"
+      },
+      "licence": "OFL-1.1",
+      "source": "npm @fontsource/space-grotesk@5.3.1 (latin subset, converted WOFF->TTF)",
+      "has_licence_file": true
+    },
+    {
+      "family": "Work Sans",
+      "slug": "work-sans",
+      "weights": {
+        "400": "work-sans/work-sans-400.ttf",
+        "700": "work-sans/work-sans-700.ttf"
+      },
+      "licence": "OFL-1.1",
+      "source": "npm @fontsource/work-sans@5.3.1 (latin subset, converted WOFF->TTF)",
+      "has_licence_file": true
+    }
+  ]
+}

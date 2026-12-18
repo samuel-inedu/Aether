@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aether.local/contracts/brand-profile.schema.json",
+  "title": "BrandProfile",
+  "description": "Canonical, versioned Brand Profile (handover §6.2). Owner: Team B (structure), Team A (field meanings). Versions are immutable.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "brand_id", "version", "identity", "visual_identity", "facts"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "brand_id": {"type": "string", "format": "uuid"},
+    "version": {"type": "integer", "minimum": 1},
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1, "maxLength": 200},
+        "business_description": {"type": ["string", "null"]},
+        "category": {"type": "array", "items": {"type": "string"}, "default": []},
+        "purpose": {"type": ["string", "null"]},
+        "positioning": {"type": ["string", "null"]},
+        "differentiators": {"type": "array", "items": {"type": "string"}, "default": []},
+        "audiences": {"type": "array", "items": {"type": "string"}, "default": []}
+      }
+    },
+    "personality": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "traits": {"type": "array", "items": {"type": "string"}, "default": []},
+        "desired_emotions": {"type": "array", "items": {"type": "string"}, "default": []},
+        "avoid_traits": {"type": "array", "items": {"type": "string"}, "default": []}
+      }
+    },
+    "visual_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["color_roles", "typography"],
+      "properties": {
+        "color_roles": {"$ref": "#/$defs/ColorRoles"},
+        "typography": {"type": "array", "items": {"$ref": "#/$defs/TypographyRole"}, "minItems": 1},
+        "type_scale": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "base_size": {"type": ["number", "null"]},
+            "ratio": {"type": ["number", "null"]},
+            "steps": {"type": "array", "items": {"type": "number"}, "default": []}
+          }
+        },
+        "layout": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "grids": {"type": "array", "items": {"type": "string"}, "default": []},
+            "spacing_scale": {"type": "array", "items": {"type": "number"}, "default": []},
+            "density": {"type": ["string", "null"], "enum": ["airy", "balanced", "dense", null]}
+          }
+        },
+        "composition": {"type": "array", "items": {"type": "string"}, "default": []},
+        "imagery": {"type": "array", "items": {"type": "string"}, "default": []},
+        "texture": {"type": "array", "items": {"type": "string"}, "default": []},
+        "shape_language": {"type": "array", "items": {"type": "string"}, "default": []},
+        "logo_rules": {"type": "array", "items": {"type": "string"}, "default": []},
+        "accessibility": {"type": "array", "items": {"type": "string"}, "default": []}
+      }
+    },
+    "voice": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tone": {"type": "array", "items": {"type": "string"}, "default": []},
+        "vocabulary": {"type": "array", "items": {"type": "string"}, "default": []},
+        "avoid_phrases": {"type": "array", "items": {"type": "string"}, "default": []}
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "must_include": {"type": "array", "items": {"type": "string"}, "default": []},
+        "must_avoid": {"type": "array", "items": {"type": "string"}, "default": []},
+        "platform_requirements": {"type": "array", "items": {"type": "string"}, "default": []}
+      }
+    },
+    "rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hard": {"type": "array", "items": {"$ref": "#/$defs/Rule"}, "default": []},
+        "soft": {"type": "array", "items": {"$ref": "#/$defs/Rule"}, "default": []}
+      }
+    },
+    "tensions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["pair", "resolved_by_rule_ids"],
+        "properties": {
+          "pair": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2},
+          "resolved_by_rule_ids": {"type": "array", "items": {"type": "string"}}
+        }
+      },
+      "default": []
+    },
+    "facts": {"type": "array", "items": {"$ref": "#/$defs/BrandFact"}},
+    "open_questions": {"type": "array", "items": {"type": "string"}, "default": []}
+  },
+  "$defs": {
+    "Hex": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+    "ColorRoles": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary", "background", "text"],
+      "properties": {
+        "primary": {"$ref": "#/$defs/Hex"},
+        "secondary": {"anyOf": [{"$ref": "#/$defs/Hex"}, {"type": "null"}]},
+        "accents": {"type": "array", "items": {"$ref": "#/$defs/Hex"}, "default": []},
+        "neutrals": {"type": "array", "items": {"$ref": "#/$defs/Hex"}, "default": []},
+        "background": {"$ref": "#/$defs/Hex"},
+        "text": {"$ref": "#/$defs/Hex"}
+      }
+    },
+    "TypographyRole": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "family", "weight"],
+      "properties": {
+        "role": {"type": "string", "enum": ["display", "body"]},
+        "family": {"type": "string", "minLength": 1},
+        "weight": {"type": "integer", "enum": [400, 700]},
+        "licence": {"type": ["string", "null"]}
+      }
+    },
+    "Rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rule_id", "statement"],
+      "properties": {
+        "rule_id": {"type": "string"},
+        "statement": {"type": "string"},
+        "check": {"type": ["string", "null"], "description": "Machine-checkable rule key, if any"}
+      }
+    },
+    "BrandFact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fact_id", "attribute_key", "value", "source_type", "confirmation_status", "created_at", "profile_version"],
+      "properties": {
+        "fact_id": {"type": "string"},
+        "attribute_key": {"type": "string"},
+        "value": {},
+        "source_type": {"type": "string", "enum": ["user_answer", "uploaded_document", "user_selected_reference", "explicit_feedback", "model_inference", "imported_brand_asset"]},
+        "source_id": {"type": ["string", "null"]},
+        "source_excerpt": {"type": ["string", "null"]},
+        "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "confirmation_status": {"type": "string", "enum": ["confirmed", "provisional", "disputed", "rejected"]},
+        "created_at": {"type": "string", "format": "date-time"},
+        "updated_at": {"type": ["string", "null"], "format": "date-time"},
+        "profile_version": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

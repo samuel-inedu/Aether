@@ -1,0 +1,61 @@
+{
+  "fixture_version": 1,
+  "fictional": true,
+  "slug": "northwind-apparel",
+  "name": "Northwind Apparel",
+  "category": [
+    "fashion"
+  ],
+  "business_description": "Fictional minimalist outerwear label.",
+  "audiences": [
+    "urban professionals"
+  ],
+  "traits": [
+    "minimal",
+    "confident",
+    "modern"
+  ],
+  "avoid_traits": [
+    "playful",
+    "ornate"
+  ],
+  "visual_identity": {
+    "color_roles": {
+      "primary": "#111111",
+      "secondary": null,
+      "accents": [
+        "#B91C1C"
+      ],
+      "neutrals": [
+        "#D4D4D4"
+      ],
+      "background": "#FAFAFA",
+      "text": "#111111"
+    },
+    "typography": [
+      {
+        "role": "display",
+        "family": "Space Grotesk",
+        "weight": 700
+      },
+      {
+        "role": "body",
+        "family": "Space Grotesk",
+        "weight": 400
+      }
+    ]
+  },
+  "expected_direction": "Monochrome with a single red accent; tight grotesk type.",
+  "sample_brief": {
+    "format": "portrait",
+    "message": {
+      "headline": "Built for the long winter",
+      "body": "The Field Parka returns in recycled wool.",
+      "call_to_action": "Explore"
+    }
+  },
+  "references": [],
+  "accepted_outputs": [],
+  "rejected_outputs": [],
+  "notes": "Fictional brand. References and rated outputs are added in M1 (Team A)."
+}

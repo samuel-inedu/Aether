@@ -1,0 +1,60 @@
+{
+  "fixture_version": 1,
+  "fictional": true,
+  "slug": "hearth-and-loom",
+  "name": "Hearth & Loom",
+  "category": [
+    "home",
+    "lifestyle"
+  ],
+  "business_description": "Fictional handmade textiles and homeware shop.",
+  "audiences": [
+    "homeowners who value craft"
+  ],
+  "traits": [
+    "crafted",
+    "warm",
+    "calm"
+  ],
+  "avoid_traits": [
+    "mass-produced",
+    "cold"
+  ],
+  "visual_identity": {
+    "color_roles": {
+      "primary": "#8B5E34",
+      "secondary": "#D6C7A1",
+      "accents": [
+        "#4D5D53"
+      ],
+      "neutrals": [],
+      "background": "#F5EFE3",
+      "text": "#2B2118"
+    },
+    "typography": [
+      {
+        "role": "display",
+        "family": "DM Serif Display",
+        "weight": 400
+      },
+      {
+        "role": "body",
+        "family": "Karla",
+        "weight": 400
+      }
+    ]
+  },
+  "expected_direction": "Earthy browns and sage, classic serif display, textured warmth.",
+  "sample_brief": {
+    "format": "portrait",
+    "message": {
+      "headline": "Woven slowly, made to last",
+      "body": "Our autumn throws are hand-loomed in small batches from undyed wool.",
+      "call_to_action": "See the collection"
+    }
+  },
+  "references": [],
+  "accepted_outputs": [],
+  "rejected_outputs": [],
+  "notes": "Fictional brand. References and rated outputs are added in M1 (Team A)."
+}

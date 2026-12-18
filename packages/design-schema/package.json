@@ -1,0 +1,29 @@
+{
+  "name": "@aether/design-schema",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Editor document schema + the single shared renderer used by the editor and by export (ADR-0017).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./fonts/catalog.json": "./fonts/catalog.json"
+  },
+  "scripts": {
+    "build": "esbuild src/cli/render.ts --bundle --platform=node --format=esm --target=node20 --outfile=dist/render.mjs --external:@resvg/resvg-js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "opentype.js": "2.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/opentype.js": "1.3.10",
+    "@types/pngjs": "^6",
+    "esbuild": "0.28.2",
+    "pngjs": "7.0.0",
+    "typescript": "^5",
+    "vitest": "5.1.2"
+  }
+}

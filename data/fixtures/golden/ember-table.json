@@ -1,0 +1,60 @@
+{
+  "fixture_version": 1,
+  "fictional": true,
+  "slug": "ember-table",
+  "name": "Ember Table",
+  "category": [
+    "restaurant"
+  ],
+  "business_description": "Fictional neighbourhood wood-fired restaurant.",
+  "audiences": [
+    "local families",
+    "weekend diners"
+  ],
+  "traits": [
+    "warm",
+    "generous",
+    "lively"
+  ],
+  "avoid_traits": [
+    "corporate",
+    "sterile"
+  ],
+  "visual_identity": {
+    "color_roles": {
+      "primary": "#C2410C",
+      "secondary": "#FBBF24",
+      "accents": [
+        "#7C2D12"
+      ],
+      "neutrals": [],
+      "background": "#FFF7ED",
+      "text": "#291A12"
+    },
+    "typography": [
+      {
+        "role": "display",
+        "family": "DM Serif Display",
+        "weight": 400
+      },
+      {
+        "role": "body",
+        "family": "Work Sans",
+        "weight": 400
+      }
+    ]
+  },
+  "expected_direction": "Warm orange, high-contrast serif, energetic but friendly.",
+  "sample_brief": {
+    "format": "square",
+    "message": {
+      "headline": "Sunday roast is back",
+      "body": "Slow-cooked over oak from noon until it runs out.",
+      "call_to_action": "Book a table"
+    }
+  },
+  "references": [],
+  "accepted_outputs": [],
+  "rejected_outputs": [],
+  "notes": "Fictional brand. References and rated outputs are added in M1 (Team A)."
+}

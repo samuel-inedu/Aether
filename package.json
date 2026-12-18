@@ -7,6 +7,11 @@
     "web:build": "pnpm --filter web build",
     "web:lint": "pnpm --filter web lint",
     "web:typecheck": "pnpm --filter web typecheck",
-    "web:test": "pnpm --filter web test"
+    "web:test": "pnpm --filter web test",
+    "renderer:build": "pnpm --filter @aether/design-schema build",
+    "contracts:ts": "node scripts/gen_contracts_ts.mjs"
+  },
+  "devDependencies": {
+    "json-schema-to-typescript": "16.0.0"
   }
 }

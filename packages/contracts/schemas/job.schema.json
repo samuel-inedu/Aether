@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aether.local/contracts/job.schema.json",
+  "title": "Job",
+  "description": "Background job as exposed by the API (handover §8.3E). Owner: Team D. Consumers: all.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "kind", "status", "attempts", "max_attempts", "created_at"],
+  "properties": {
+    "id": {"type": "string", "format": "uuid"},
+    "kind": {"type": "string", "pattern": "^[a-z_]+\\.[a-z_]+$", "description": "<module>.<verb>"},
+    "status": {"type": "string", "enum": ["queued", "running", "succeeded", "failed"]},
+    "attempts": {"type": "integer", "minimum": 0},
+    "max_attempts": {"type": "integer", "minimum": 1},
+    "result": {"type": ["object", "null"]},
+    "last_error": {"type": ["string", "null"]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "finished_at": {"type": ["string", "null"], "format": "date-time"}
+  }
+}

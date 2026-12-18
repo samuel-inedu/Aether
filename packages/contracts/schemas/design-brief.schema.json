@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aether.local/contracts/design-brief.schema.json",
+  "title": "DesignBrief",
+  "description": "Interface between brand intelligence and composition (handover §6.8). Owner: Team B. Consumer: Team C. Pins the profile version for reproducibility.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "brand_id", "profile_version", "task", "canvas", "message", "design_constraints", "generation_preferences"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "brand_id": {"type": "string", "format": "uuid"},
+    "profile_version": {"type": "integer", "minimum": 1},
+    "task": {"type": "string", "enum": ["social_post"]},
+    "format": {"type": "string", "enum": ["square", "portrait"]},
+    "canvas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height"],
+      "properties": {"width": {"type": "integer", "minimum": 1}, "height": {"type": "integer", "minimum": 1}}
+    },
+    "objective": {"type": ["string", "null"]},
+    "audience": {"type": ["string", "null"]},
+    "message": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["headline"],
+      "properties": {
+        "headline": {"type": "string", "minLength": 1, "maxLength": 140},
+        "body": {"type": ["string", "null"], "maxLength": 400},
+        "call_to_action": {"type": ["string", "null"], "maxLength": 40}
+      }
+    },
+    "design_constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["palette_tokens", "font_roles", "layout_family"],
+      "properties": {
+        "palette_tokens": {"type": "array", "items": {"type": "string", "pattern": "^brand\\.[a-z0-9_.]+$"}},
+        "font_roles": {"type": "object", "additionalProperties": {"type": "string"}},
+        "image_direction": {"type": ["string", "null"]},
+        "layout_family": {"type": "string"},
+        "must_include": {"type": "array", "items": {"type": "string"}, "default": []},
+        "must_avoid": {"type": "array", "items": {"type": "string"}, "default": []}
+      }
+    },
+    "generation_preferences": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["variation_count", "editable_text", "editable_shapes"],
+      "properties": {
+        "variation_count": {"type": "integer", "minimum": 1, "maximum": 12},
+        "editable_text": {"const": true},
+        "editable_shapes": {"type": "boolean"},
+        "image_generation": {"type": "boolean", "default": false}
+      }
+    }
+  }
+}
