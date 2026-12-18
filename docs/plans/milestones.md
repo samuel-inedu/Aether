@@ -7,7 +7,7 @@ the founder has seen the M0 demo.
 | Stage | Goal | Lead | Status |
 |---|---|---|---|
 | **Stage 0** | Preflight, contracts, ADRs, licences, golden brands, skeleton | Orchestrator + Team D | Mostly done. **Blocked:** model benchmark (network) and founder-machine report. Contracts proposed, sign-off pending. |
-| **M0** | Walking skeleton: workspace → brand → colours/fonts by hand → profile v1 → social post → worker fills one layout → editor shows it → export PNG | Team D (+A, B, C one thin piece each) | **Built and tested** (e2e against real services, tenant isolation, CI config). Awaiting founder demo and first CI run on GitHub. |
+| **M0** | Walking skeleton: workspace → brand → colours/fonts by hand → profile v1 → social post → worker fills one layout → editor shows it → export PNG | Team D (+A, B, C one thin piece each) | **Built and tested; CI green on GitHub.** Awaiting founder demo review and cross-team sign-off. |
 | M1 | Vertical slice of the core loop: ingest-first onboarding, adaptive interview, visual discovery, profile review, editing, feedback → memory, evaluation | A, B, C in parallel; D verifies | Not started |
 | M2 | Pilot with real users | All | Not started |
 | M3 | Learning loop and local image generation | B, C | Not started |
@@ -29,4 +29,4 @@ the founder has seen the M0 demo.
 | E2E thin path against real services, no mocks | `tests/e2e/specs/thin-path.spec.ts` (Postgres, API, worker, Node renderer, production web build, Chromium) |
 | Clean checkout starts with documented commands | `docs/runbooks/local-setup.md`; verified in the build container |
 | Tenant-isolation test passes | `services/api/tests/test_api.py::test_tenant_isolation` (12 reads + 6 writes → 404) and the UI e2e test |
-| CI green | `.github/workflows/ci.yml` written; **first run on GitHub pending** after push |
+| CI green | GitHub Actions run 50272134469 on c2a6ae7: all steps passed incl. e2e |

@@ -8,7 +8,7 @@ founder demo review before M1**
 | Stage | State |
 |---|---|
 | Stage 0 — preflight, contracts, ADRs, licences | Mostly done. **Blocked:** model benchmark; founder-machine report. Contract sign-off pending. |
-| M0 — walking skeleton | Thin path works end to end against real services; e2e, tenant isolation and golden-brand eval pass locally. First CI run on GitHub pending. |
+| M0 — walking skeleton | Thin path works end to end against real services; e2e, tenant isolation and golden-brand eval pass, and **CI is green on GitHub** (run 50272134469). |
 | M1+ | Not started (needs founder go-ahead after the M0 demo). |
 
 ## Blockers and decisions needed (founder)
@@ -42,7 +42,6 @@ founder demo review before M1**
 ## Incomplete work and known risks
 
 - Cross-team review and contract sign-off (see above).
-- CI workflow (`.github/workflows/ci.yml`) is written but has not run on GitHub yet.
 - `docker compose` is untested here (no Docker daemon in the container); native Postgres used.
 - Playfair Display was removed from the font catalog: it declares a Reserved Font Name, and our
   copy was subset and converted, which may make it a Modified Version. Revisit with upstream TTFs.
@@ -129,7 +128,7 @@ founder demo review before M1**
 - **Results (build container, 2026-12-18):** `make check` ✅: ruff + format ✅, eslint ✅,
   mypy --strict ✅ (78 files), tsc (web, renderer, e2e) ✅, contracts-check ✅, **pytest 63
   passed** (incl. 10 golden renders), renderer vitest 8 ✅, web vitest 13 ✅. `make test-e2e`:
-  **3 passed**. `make seed`: 5 brands, 5 posts composed.
+  **3 passed**. GitHub Actions run 50272134469 (commit c2a6ae7): lint, types, contracts, tests and e2e all passed. `make seed`: 5 brands, 5 posts composed.
 
 ### M0 live demonstration (2026-12-18)
 API + worker + production web build against the dev database, seeded with `make seed`:
